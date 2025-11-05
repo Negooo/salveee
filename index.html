@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trilha de Cibersegurança - 30 Aulas</title>
+    
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --background-light: #f8f9fa;
+            --background-dark: #343a40;
+            --text-dark: #333;
+            --text-light: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        #sidebar {
+            width: 300px;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            padding: 20px 0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        #content-area {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        #course-title {
+            text-align: center;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #495057;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .lesson-list {
+            list-style: none;
+            padding: 0 10px;
+        }
+
+        .lesson-item {
+            padding: 12px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            transition: background-color 0.2s, color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .lesson-item:hover, .lesson-item.active {
+            background-color: #495057;
+            color: #fff;
+        }
+
+        #lesson-view {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #lesson-view h1 {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        #lesson-view h2 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            margin-top: 25px;
+        }
+        
+        #lesson-view h3 {
+            color: var(--text-dark);
+            font-size: 1.2rem;
+            margin-top: 20px;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        #lesson-view p {
+            line-height: 1.6;
+        }
+
+        #lesson-view ul {
+            list-style: disc;
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        
+        .analogy {
+            border-left: 5px solid #ffc107;
+            background-color: #fff3cd;
+            padding: 15px;
+            margin: 15px 0;
+            color: #856404;
+            font-style: italic;
+        }
+
+        /* --- Estilos do Quiz --- */
+        .quiz-container {
+            margin-top: 40px;
+            border-top: 3px solid var(--primary-color);
+            padding-top: 20px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: var(--background-light);
+        }
+
+        .question h4 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .quiz-option {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .quiz-option:hover {
+            background-color: #e9ecef;
+        }
+
+        .quiz-option.correct {
+            background-color: var(--success-color);
+            color: var(--text-light);
+            font-weight: bold;
+        }
+
+        .quiz-option.incorrect {
+            background-color: var(--danger-color);
+            color: var(--text-light);
+            font-weight: bold;
+        }
+
+        .quiz-feedback {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .quiz-button {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 15px;
+        }
+
+        .quiz-button:hover {
+            background-color: #0056b3;
+        }
+
+        .quiz-button:disabled {
+            background-color: var(--secondary-color);
+            cursor: not-allowed;
+        }
+        
+        .interactive-box {
+            background-color: #e6f7ff;
+            border: 1px solid #b3e0ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            #sidebar {
+                width: 100%;
+                max-height: 40vh;
+                padding-bottom: 10px;
+            }
+            #content-area {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside id="sidebar">
+        <div id="course-title">🛡️ Trilha Cibersegurança</div>
+        <ul id="lesson-list" class="lesson-list">
+            </ul>
+    </aside>
+
+    <main id="content-area">
+        <div id="lesson-view">
+            <h1>Bem-vindo à Trilha de Cibersegurança!</h1>
+            <p>Selecione uma aula no menu lateral para começar.</p>
+            <p>Esta trilha de 30 aulas abrange desde os fundamentos de hardware e redes até tópicos avançados como Pentest, Metasploit, Cloud Security e Governança (GRC).</p>
+            <p>Bons estudos!</p>
+        </div>
+    </main>
+
+    <script>
+        // =========================================================
+        // FUNÇÃO DE GERAÇÃO DE HTML PARA QUIZ (REUTILIZÁVEL)
+        // =========================================================
+        function generateQuizHTML(lessonKey, quizData) {
+            let html = `<div class="quiz-container" id="quiz-${lessonKey}">`;
+            let questionNumber = 1;
+
+            quizData.forEach((quiz, index) => {
+                const qId = `${lessonKey}-q${index}`;
+                html += `<div class="question" data-answer="${quiz.a}">`;
+                html += `<h4>${questionNumber}. ${quiz.q}</h4>`;
+                
+                quiz.options.forEach((option, optIndex) => {
+                    html += `<label class="quiz-option" data-option="${optIndex}">`;
+                    html += `<input type="radio" name="${qId}" value="${optIndex}"> ${option}`;
+                    html += `</label>`;
+                });
+                
+                html += `<div class="quiz-feedback" id="feedback-${qId}"></div>`;
+                html += `</div>`;
+                questionNumber++;
+            });
+
+            html += `<button class="quiz-button" onclick="checkQuiz('${lessonKey}')">Verificar Respostas</button>`;
+            html += `<div id="final-feedback-${lessonKey}" style="margin-top: 20px; font-size: 1.1rem;"></div>`;
+            html += `</div>`;
+            return html;
+        }
+
+        // =========================================================
+        // Definição das Aulas (Conteúdo e Quizzes Sincronizados)
+        // CÓDIGO COMPLETO DA TRILHA DE CIBERSEGURANÇA (30 AULAS)
+        // =========================================================
+        const lessons = {
+            'aula1': {
+                title: '🔒 Aula 1: Fundamentos de Computadores e SO',
+                subtitle: 'O Cérebro e o Corpo da Máquina: Hardware, Software e SO',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender a arquitetura de um computador. Vamos detalhar os componentes físicos (Hardware), a lógica (Software) e o sistema que gerencia tudo (SO).</p>
+                    
+                    <h3>🧠 Seção 1: Hardware - O Corpo Físico (A Cozinha Detalhada)</h3>
+                    <div class="analogy">O **Hardware** são as peças da sua cozinha que você pode tocar.</div>
+                    
+                    <ul>
+                        <li>**CPU (Unidade Central de Processamento) - O Chef:** Executa bilhões de cálculos por segundo.</li>
+                        <li>**Memória RAM (Bancada de Trabalho) - Rápida e Volátil:** Armazena *temporariamente* dados e programas que estão em **uso imediato**. Tudo se perde quando a energia é cortada (Volátil).</li>
+                        <li>**Disco Rígido/SSD (Armazenamento) - A Despensa - Persistente:** Armazena dados de forma **permanente**. Se você desliga e liga, os dados estão lá (Persistente).</li>
+                    </ul>
+
+                    <h3>🌐 Seção 2: Sistema Operacional (SO) - O Gerente</h3>
+                    <div class="analogy">O SO (Windows, macOS, Linux) é o **Gerente**. Ele garante que o Hardware seja usado corretamente.</div>
+
+                    <p>O SO tem duas partes principais:</p>
+                    <ul>
+                        <li>**Kernel (Coração):** A parte central que **fala diretamente com o Hardware**.</li>
+                        <li>**Shell (Casca):** A interface que o usuário usa para falar com o Kernel (gráfica ou terminal).</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula1', [
+                        { q: "Qual componente do Hardware é considerado 'volátil' (perde dados sem energia)?", a: 2, options: ["CPU", "SSD", "Memória RAM"] },
+                        { q: "Qual parte do Sistema Operacional (SO) é a interface que o usuário utiliza para interagir (o mouse ou terminal)?", a: 1, options: ["Kernel", "Shell", "CPU"] },
+                        { q: "O armazenamento em Disco Rígido/SSD é chamado de 'persistente' porque:", a: 0, options: ["Os dados permanecem mesmo sem energia", "É o componente mais rápido do PC", "É o responsável por executar os cálculos"] }
+                    ])}
+                `
+            },
+            'aula2': {
+                title: '🐧 Aula 2: Linux Básico e Comandos Essenciais',
+                subtitle: 'Dominando o Terminal (O Segredo do Chef para Controle Total)',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Aprender a interagir com o Linux através do **Terminal**, a ferramenta principal na cibersegurança.</p>
+                    
+                    <h3>🚀 Por que Linux? (Controle Total)</h3>
+                    <div class="analogy">O Linux é a Cozinha Profissional onde você tem **acesso direto** ao Chef (Kernel).</div>
+                    
+                    <h3>Comandos Essenciais (Receitas Rápidas Detalhadas)</h3>
+                    <ul>
+                        <li><code>pwd</code> (Print Working Directory): **Mostra o caminho completo** da pasta onde você está.</li>
+                        <li><code>ls</code> (List): **Lista** os arquivos e pastas no seu diretório atual.</li>
+                        <li><code>cd</code> (Change Directory): **Muda** você para outra pasta. <code>cd ..</code> sobe um nível.</li>
+                        <li><code>cat</code> (Concatenate): **Exibe o conteúdo** de arquivos de texto no terminal.</li>
+                    </ul>
+
+                    <div class="interactive-box">
+                        <h4>🖥️ Prática: Comando Essencial</h4>
+                        <p>O comando <code>ls -l</code> lista o conteúdo com detalhes de permissões e proprietário.</p>
+                    </div>
+                    
+                    ${generateQuizHTML('aula2', [
+                        { q: "Em um terminal Linux, qual comando mostra o caminho completo da pasta atual?", a: 0, options: ["pwd", "ls", "cd"] },
+                        { q: "Qual comando Linux é usado para *ler e exibir* o conteúdo de um arquivo de texto?", a: 2, options: ["ls", "cd", "cat"] },
+                        { q: "A principal vantagem do Linux em cibersegurança é o **acesso direto** a qual parte do SO?", a: 1, options: ["Shell", "Kernel", "Memória RAM"] }
+                    ])}
+                `
+            },
+            'aula3': {
+                title: '🌐 Aula 3: Fundamentos de Redes I',
+                subtitle: 'IP, TCP/UDP, DNS (A Comunicação entre Cozinhas)',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Aprender como os computadores se identificam (IP, MAC) e como eles enviam dados (TCP/UDP).</p>
+                    
+                    <h3>🏠 O Endereçamento (Como Encontrar Alguém)</h3>
+                    <ul>
+                        <li>**Endereço MAC (O RG):** Identificador **físico, fixo** de fábrica. Funciona apenas na rede local (LAN).</li>
+                        <li>**Endereço IP (O CEP):** Identificador **lógico, configurável**. Permite a comunicação global.</li>
+                        <li>**Portas (O Apartamento):** Define o serviço de destino dentro do IP (ex: Porta 80 para HTTP, Porta 22 para SSH).</li>
+                    </ul>
+                    
+                    <h3>📦 TCP vs. UDP (Métodos de Entrega Detalhados)</h3>
+                    <div class="analogy">Define a **qualidade do serviço de entrega** dos seus dados.</div>
+                    
+                    <ul>
+                        <li>**TCP (Transmission Control Protocol) - Carta Registrada:** Confiável, Lento, exige Confirmação (ACK). Usado para sites (HTTP), E-mails.</li>
+                        <li>**UDP (User Datagram Protocol) - Rádio ao Vivo:** Rápido, Não Confiável, sem Confirmação. Usado para Streaming, Jogos Online.</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula3', [
+                        { q: "Qual protocolo de transporte prioriza a velocidade e não exige confirmação de recebimento (ACK)?", a: 1, options: ["TCP", "UDP", "IP"] },
+                        { q: "O endereço que é um identificador *físico* e fixo de fábrica da placa de rede é o:", a: 2, options: ["Endereço IP", "Porta Lógica", "Endereço MAC"] },
+                        { q: "Qual é a função da 'Porta' em uma comunicação de rede?", a: 0, options: ["Definir o serviço de destino (ex: 80 para HTTP)", "Definir o caminho do roteamento", "Identificar a placa de rede"] }
+                    ])}
+                `
+            },
+            'aula4': {
+                title: '🌐 Aula 4: Fundamentos de Redes II',
+                subtitle: 'Modelos OSI/TCP-IP (A Burocracia da Comunicação)',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Compreender como os modelos de camadas (OSI e TCP/IP) organizam o processo de comunicação.</p>
+                    
+                    <h3>🪜 O Modelo OSI (7 Camadas)</h3>
+                    <div class="analogy">O OSI é o modelo teórico de 7 camadas, organizado do físico ao aplicativo.</div>
+                    
+                    <ol>
+                        <li>**Física (1):** Transmissão de bits (cabo/rádio).</li>
+                        <li>**Rede (3):** Endereçamento Lógico (IP) e **Roteamento** (escolher o caminho).</li>
+                        <li>**Transporte (4):** Gerencia a entrega de ponta a ponta (TCP/UDP).</li>
+                        <li>**Apresentação (6):** Formato, **Criptografia/Descriptografia** (SSL/TLS).</li>
+                        <li>**Aplicação (7):** Serviços de rede usados pelo usuário (HTTP, DNS).</li>
+                    </ol>
+
+                    <h3>O Modelo TCP/IP (4 Camadas)</h3>
+                    <p>Modelo mais simples e prático, usado na Internet, que agrupa as camadas OSI.</p>
+                    <ul>
+                        <li>**Internet (Rede):** Corresponde à Camada 3 do OSI (IP).</li>
+                        <li>**Acesso à Rede:** Corresponde às Camadas 1 e 2 do OSI.</li>
+                    </ul>
+
+                    ${generateQuizHTML('aula4', [
+                        { q: "Em qual camada do modelo OSI ocorre o roteamento e o endereçamento lógico (IP)?", a: 0, options: ["Camada 3 (Rede)", "Camada 7 (Aplicação)", "Camada 1 (Física)"] },
+                        { q: "O processo de criptografia e descriptografia do SSL/TLS ocorre, primariamente, na Camada de:", a: 2, options: ["Transporte", "Rede", "Apresentação"] },
+                        { q: "O modelo prático e de 4 camadas utilizado pela Internet é o:", a: 1, options: ["Modelo OSI", "Modelo TCP/IP", "Modelo CIA"] }
+                    ])}
+                `
+            },
+            'aula5': {
+                title: '🛡️ Aula 5: Princípios de Segurança da Informação (CIA)',
+                subtitle: 'O Tripé da Segurança: Confidencialidade, Integridade, Disponibilidade',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Estabelecer o Tripé CIA como a fundação de toda a segurança da informação.</p>
+                    
+                    <h3>O Tripé CIA (O Cofre Perfeito)</h3>
+                    <div class="analogy">Uma falha em qualquer pilar destrói a segurança.</div>
+
+                    <h4>1. Confidencialidade (O Segredo)</h4>
+                    <p>Objetivo: Proteger o dado contra leitura não autorizada. **Ferramenta principal: Criptografia.**</p>
+
+                    <h4>2. Integridade (A Pureza)</h4>
+                    <p>Objetivo: Garantir que o dado **não foi adulterado** ou corrompido. **Ferramenta principal: Funções Hash.**</p>
+                    
+                    <h4>3. Disponibilidade (O Acesso)</h4>
+                    <p>Objetivo: Garantir que o usuário autorizado possa acessar o sistema **quando precisar**. **Ferramenta principal: Backups e Redundância.**</p>
+
+                    ${generateQuizHTML('aula5', [
+                        { q: "Qual ferramenta é a principal defesa usada para garantir a Confidencialidade dos dados?", a: 2, options: ["Firewall", "Funções Hash", "Criptografia"] },
+                        { q: "Se um ataque DDoS derruba um servidor web, qual pilar da Segurança da Informação é violado?", a: 0, options: ["Disponibilidade", "Integridade", "Confidencialidade"] },
+                        { q: "Qual pilar do CIA é diretamente ameaçado se um hacker altera uma transação bancária em trânsito?", a: 1, options: ["Disponibilidade", "Integridade", "Confidencialidade"] }
+                    ])}
+                `
+            },
+            'aula6': {
+                title: '😈 Aula 6: Tipos de Ataques Cibernéticos',
+                subtitle: 'Conhecendo o Inimigo: As Principais Ameaças e suas Táticas',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Classificar os ataques mais comuns por seu vetor e seu objetivo.</p>
+                    
+                    <h3>1. Ataques por Software Malicioso (Malware)</h3>
+                    <div class="analogy">**Malware** é o termo genérico para o ladrão que instala uma ferramenta de arrombamento.</div>
+
+                    <ul>
+                        <li>**Ransomware:** Criptografa arquivos da vítima, exigindo resgate. Sua defesa é o **Backup**.</li>
+                        <li>**DICA DE SEGURANÇA 🛡️: Use a Regra 3-2-1 de Backup:** 3 cópias de dados, em 2 mídias diferentes, sendo 1 cópia off-site (nuvem ou disco externo).</li> 
+                        <li>**Cavalo de Troia (Trojan):** Software disfarçado de útil que esconde funções maliciosas.</li>
+                    </ul>
+
+                    <h3>2. Ataques a Pessoas e Confiança</h3>
+                    <ul>
+                        <li>**Phishing:** O hacker se passa por entidade confiável (email/site falso) para roubar credenciais.</li>
+                        <li>**Spear Phishing:** Phishing **direcionado a uma pessoa específica**, usando dados pessoais.</li>
+                    </ul>
+                    
+                    <h3>3. Ataques de Negação de Serviço (DDoS)</h3>
+                    <p>DDoS (Distributed Denial of Service) visa **derrubar a Disponibilidade** através de tráfego massivo, geralmente via **botnet**.</p>
+                    
+                    ${generateQuizHTML('aula6', [
+                        { q: "A principal defesa contra um ataque de Ransomware é:", a: 1, options: ["Instalar um Firewall NGFW", "Ter Backups regulares", "Usar Criptografia Simétrica"] },
+                        { q: "Qual ataque é uma versão *direcionada e personalizada* do Phishing?", a: 0, options: ["Spear Phishing", "Cavalo de Troia", "DDoS"] },
+                        { q: "Qual tipo de ataque sobrecarrega um servidor com tráfego massivo, geralmente utilizando uma rede de máquinas infectadas (botnet)?", a: 2, options: ["Ransomware", "Trojan", "DDoS"] }
+                    ])}
+                `
+            },
+            'aula7': {
+                title: '👤 Aula 7: Engenharia Social e Segurança Humana',
+                subtitle: 'O elo mais fraco: Explorando a mente humana',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender que o maior ponto fraco em qualquer sistema é o **ser humano**, e identificar as táticas de manipulação.</p>
+
+                    <h3>🧠 O Que é Engenharia Social? (A Manipulação)</h3>
+                    <div class="analogy">É convencer o porteiro a te dar a chave, em vez de atacar a tecnologia.</div>
+                    
+                    <h4>Táticas Comuns de Manipulação</h4>
+                    <ul>
+                        <li>**Pretexto:** O atacante cria uma **história falsa e plausível** (ex: "Sou do suporte técnico").</li>
+                        <li>**Urgência/Medo:** Força a vítima a agir rapidamente, sem pensar.</li>
+                        <li>**Autoridade:** Alega ser uma figura de poder (ex: o CEO).</li>
+                        <li>**Baiting (Isca):** Deixar uma "isca" física (ex: pendrive USB infectado) para a vítima usar.</li>
+                    </ul>
+
+                    <h3>Tipos de Ataques Físicos</h3>
+                    <ul>
+                        <li>**Tailgating (Carona):** Entrar em uma área restrita logo após uma pessoa autorizada passar o crachá.</li>
+                        <li>**Dumpster Diving (Mergulho no Lixo):** Procurar informações confidenciais no lixo.</li>
+                    </ul>
+
+                    ${generateQuizHTML('aula7', [
+                        { q: "Qual tática envolve a criação de uma história falsa e plausível para enganar a vítima?", a: 1, options: ["Baiting", "Pretexto", "Tailgating"] },
+                        { q: "Em Engenharia Social, qual ataque físico consiste em entrar em uma porta de segurança logo atrás de uma pessoa autorizada?", a: 2, options: ["Dumpster Diving", "Phishing", "Tailgating"] },
+                        { q: "Por que a Engenharia Social é considerada perigosa?", a: 0, options: ["Explora a confiança e o erro humano", "É um tipo de Ransomware", "É uma forma de ataque DDoS"] }
+                    ])}
+                `
+            },
+            'aula8': {
+                title: '🧱 Aula 8: Fundamentos de Defesa',
+                subtitle: 'Firewalls e Antivírus: As Primeiras Linhas de Defesa',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Aprender sobre as ferramentas essenciais de defesa: **Firewall** (o porteiro) e **Antivírus** (o guarda).</p>
+
+                    <h3>🔥 1. Firewall (O Porteiro da Rede)</h3>
+                    <div class="analogy">O Firewall é a **Parede de Fogo** entre a sua rede e a Internet, filtrando o tráfego.</div>
+
+                    <ul>
+                        <li>**Firewall de Filtro de Pacotes (Básico):** Examina apenas o cabeçalho (IP, Porta).</li>
+                        <li>**Firewall com Estado (Stateful):** Lembra o **contexto** de uma conexão. Permite o tráfego de resposta se você iniciou a conversa.</li>
+                        <li>**Regra Final:** O firewall opera com a regra **"Deny All"** (Negar Tudo) se nada for permitido explicitamente.</li>
+                    </ul>
+
+                    <h3>🦠 2. Antivírus (O Guarda Interno)</h3>
+                    <ul>
+                        <li>**Detecção por Assinatura (Conhecido):** Compara arquivos com um **banco de dados** de malwares conhecidos. Não detecta zero-day.</li>
+                        <li>**Detecção Heurística/Comportamental (Desconhecido):** Monitora o **comportamento** (ex: tentativa de criptografia em massa) para detectar ameaças novas (zero-day).</li>
+                    </ul>
+
+                    ${generateQuizHTML('aula8', [
+                        { q: "Qual método do Antivírus é capaz de detectar um novo Ransomware (zero-day) que ainda não está no banco de dados de ameaças?", a: 0, options: ["Detecção Comportamental", "Detecção por Assinatura", "Filtro de Pacotes"] },
+                        { q: "A função de um Firewall Stateful (com estado) é lembrar o ___ de uma conexão.", a: 2, options: ["A senha do usuário", "O IP de todos os servidores", "O contexto (se a conexão foi iniciada por dentro)"] },
+                        { q: "Qual é a regra final, implícita, que um firewall adota se nenhuma regra de permissão explícita for aplicada?", a: 1, options: ["Permitir Tudo", "Negar Tudo ('Deny All')", "Permitir apenas a porta 80"] }
+                    ])}
+                `
+            },
+            'aula9': {
+                title: '🔐 Aula 9: Criptografia Simétrica e Assimétrica',
+                subtitle: 'O Segredo da Confidencialidade: Chaves e Algoritmos',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Detalhar as diferenças cruciais entre os dois principais tipos de criptografia.</p>
+
+                    <h3>🔑 Criptografia Simétrica (Chave Única/Secreta)</h3>
+                    <div class="analogy">É como trancar e destrancar um cofre com a **mesma chave**.</div>
+
+                    <ul>
+                        <li>**Mecanismo:** Usa **uma única chave** para criptografar e descriptografar.</li>
+                        <li>**Vantagens:** Extremamente **rápida** e eficiente para grandes volumes de dados (Algoritmo AES).</li>
+                        <li>**Desvantagens:** O problema da **troca segura de chaves**.</li>
+                    </ul>
+
+                    <h3>🗝️ Criptografia Assimétrica (Chaves Públicas e Privadas)</h3>
+                    <div class="analogy">É como ter um cadeado que qualquer um pode trancar (Pública), mas só você pode destrancar (Privada).</div>
+
+                    <ul>
+                        <li>**Par de Chaves:** **Chave Pública** (compartilhada) e **Chave Privada** (secreta).</li>
+                        <li>**Vantagens:** Resolve o problema da troca de chaves, pois a pública pode ser enviada abertamente.</li>
+                        <li>**Desvantagens:** É computacionalmente muito **mais lenta**.</li>
+                        <li>**Uso:** Usada para estabelecer a conexão e trocar a chave Simétrica de forma segura (HTTPS/TLS).</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula9', [
+                        { q: "Qual tipo de criptografia é mais rápido e ideal para criptografar grandes volumes de dados (Algoritmo AES)?", a: 0, options: ["Criptografia Simétrica", "Criptografia Assimétrica", "Função Hash"] },
+                        { q: "Na criptografia Assimétrica, qual chave é usada para DESCRIPTOGRAFAR uma mensagem que foi criptografada para você?", a: 2, options: ["Chave Pública", "Chave Simétrica", "Chave Privada"] },
+                        { q: "O principal desafio da Criptografia Simétrica é:", a: 1, options: ["Sua baixa velocidade", "A troca segura da chave secreta", "O uso de duas chaves"] }
+                    ])}
+                `
+            },
+            'aula10': {
+                title: '✍️ Aula 10: Hashes e Assinaturas Digitais',
+                subtitle: 'Garantindo a Integridade e Autenticidade (O Contrato Assinado)',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender como a **Integridade** é garantida através de Funções Hash e como as Assinaturas Digitais provam a **autenticidade**.</p>
+
+                    <h3>1. Funções Hash (A Impressão Digital do Arquivo)</h3>
+                    <div class="analogy">Um Hash é uma **"impressão digital"** única e de tamanho fixo de um arquivo. Se mudar uma letra, o hash muda completamente.</div>
+
+                    <ul>
+                        <li>**Propriedades Essenciais:**
+                            <ul>
+                                <li>**Irreversível (One-Way):** Não é possível voltar do Hash ao arquivo original.</li>
+                                <li>**Tamanho Fixo:** O Hash tem sempre o mesmo tamanho, independente do arquivo.</li>
+                            </ul>
+                        </li>
+                        <li>**Uso:** Verificar a **Integridade** de downloads e armazenar **senhas** (somente o Hash da senha).</li>
+                    </ul>
+
+                    <h3>2. Assinaturas Digitais (Provando a Origem)</h3>
+                    <p>Usa-se a criptografia Assimétrica para assinar o Hash, garantindo a **Integridade** (o Hash confere) e a **Autenticidade** (foi assinado por quem detém a Chave Privada).</p>
+                    
+                    ${generateQuizHTML('aula10', [
+                        { q: "Qual propriedade das Funções Hash garante que o valor não pode ser usado para descobrir a senha original (no armazenamento de senhas)?", a: 2, options: ["Tamanho Fixo", "Resistência à Colisão", "Irreversibilidade (One-Way)"] },
+                        { q: "O que uma Função Hash garante primariamente em um arquivo?", a: 1, options: ["Confidencialidade", "Integridade", "Disponibilidade"] },
+                        { q: "O que é criptografado com a Chave Privada do remetente para criar uma Assinatura Digital?", a: 0, options: ["O Hash da mensagem", "A mensagem completa", "O IP de destino"] }
+                    ])}
+                `
+            },
+            'aula11': {
+                title: '📜 Aula 11: PKI e Certificados Digitais',
+                subtitle: 'Infraestrutura de Chave Pública (PKI) e o Símbolo do Cadeado (HTTPS)',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender a **Infraestrutura de Chave Pública (PKI)** e o papel dos **Certificados Digitais (SSL/TLS)**.</p>
+
+                    <h3>1. O Problema da Confiança Assimétrica</h3>
+                    <div class="analogy">Como saber se a Chave Pública que recebi **realmente** pertence ao Google, e não a um hacker?</div>
+                    
+                    <h3>2. Certificados Digitais (O Passaporte)</h3>
+                    <p>Um Certificado Digital atesta que uma Chave Pública realmente pertence a uma entidade (site).</p>
+                    
+                    <h3>3. Autoridades Certificadoras (CAs - A Polícia de Passaportes)</h3>
+                    <p>As CAs são empresas confiáveis (DigiCert, Let's Encrypt) que verificam a identidade e **assinam digitalmente** o Certificado.</p>
+
+                    <ul>
+                        <li>**PKI:** É o sistema global de CAs, certificados e procedimentos que permite que a Internet confie nas Chaves Públicas.</li>
+                    </ul>
+
+                    <h3>4. O Processo HTTPS</h3>
+                    <p>Quando você acessa um site HTTPS, o navegador verifica a **Assinatura** da CA no Certificado antes de iniciar a troca de chaves criptográficas.</p>
+
+                    ${generateQuizHTML('aula11', [
+                        { q: "Qual o nome da entidade confiável que verifica a identidade de um site e assina seu Certificado Digital?", a: 1, options: ["Internet Service Provider (ISP)", "Autoridade Certificadora (CA)", "Next-Generation Firewall (NGFW)"] },
+                        { q: "O principal problema que os Certificados Digitais resolvem na criptografia Assimétrica é:", a: 0, options: ["A confiança na origem da Chave Pública", "A velocidade da criptografia Simétrica", "O problema da Assinatura Digital"] },
+                        { q: "Qual a sigla do sistema global que organiza CAs, certificados e a confiança em Chaves Públicas?", a: 2, options: ["TLS", "AAA", "PKI"] }
+                    ])}
+                `
+            },
+            'aula12': {
+                title: '👤 Aula 12: AAA: Autenticação, Autorização e Contabilidade',
+                subtitle: 'Controlando o Acesso: Quem Você É, O Que Você Pode Fazer e O Que Você Fez',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender os três pilares do controle de acesso (AAA).</p>
+
+                    <h3>1. Autenticação (Authentication)</h3>
+                    <div class="analogy">É como mostrar seu **RG**. Provar quem você diz ser.</div>
+                    <p>Inclui Multi-Fator (MFA/2FA): Algo que você Sabe (senha), Tem (token), É (biometria).</p>
+                    <ul>
+                        <li>**DICA DE SEGURANÇA 🔐: Senhas Fortes:** Use no mínimo 12 caracteres, misturando maiúsculas, minúsculas, números e símbolos. Use um Gerenciador de Senhas e **MFA (2FA)** sempre que possível!</li>
+                    </ul>
+
+                    <h3>2. Autorização (Authorization)</h3>
+                    <div class="analogy">É o porteiro verificar no sistema sua **permissão**. O Que Você Pode Fazer.</div>
+                    <p>**Princípio do Mínimo Privilégio:** Dar ao usuário apenas os privilégios mínimos necessários para o trabalho.</p>
+
+                    <h3>3. Contabilidade (Accounting/Auditoria)</h3>
+                    <div class="analogy">É o **livro de registros** e as câmeras. Rastrear O Que Você Fez.</div>
+                    <p>Cria logs (registros) de todas as atividades do usuário, essencial para forense e auditoria.</p>
+                    
+                    ${generateQuizHTML('aula12', [
+                        { q: "O uso de uma senha e um código enviado por SMS (MFA) é um exemplo de qual pilar do AAA?", a: 1, options: ["Autorização", "Autenticação", "Contabilidade"] },
+                        { q: "O Princípio do Mínimo Privilégio está diretamente ligado a qual pilar do AAA?", a: 0, options: ["Autorização", "Autenticação", "Contabilidade"] },
+                        { q: "Qual pilar do AAA é responsável por criar logs e rastrear as atividades do usuário no sistema?", a: 2, options: ["Autenticação", "Autorização", "Contabilidade"] }
+                    ])}
+                `
+            },
+            'aula13': {
+                title: '🔥 Aula 13: Firewalls Avançados (NGFW e WAF)',
+                subtitle: 'Estratégias de Defesa Profundas: WAF e Next-Generation',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Avançar para modelos de firewalls mais inteligentes que inspecionam o conteúdo.</p>
+
+                    <h3>1. Firewall de Próxima Geração (NGFW)</h3>
+                    <div class="analogy">O NGFW é o porteiro que **abre a carta, lê o conteúdo** (Inspeção Profunda de Pacotes - DPI).</div>
+
+                    <ul>
+                        <li>**Inspeção Profunda de Pacotes (DPI):** Analisa o **conteúdo** dos pacotes, não apenas o cabeçalho.</li>
+                        <li>Permite o bloqueio baseado no **aplicativo** (ex: bloquear o uso de um app específico).</li>
+                    </ul>
+                    
+                    <h3>2. WAF (Web Application Firewall)</h3>
+                    <div class="analogy">O WAF é um **segurança particular** que protege especificamente seu site.</div>
+                    
+                    <ul>
+                        <li>**Função:** Proteger a aplicação web contra ataques de injeção de código, como SQL Injection e XSS.</li>
+                    </ul>
+
+                    <h3>3. DMZ (Zona Desmilitarizada)</h3>
+                    <p>Uma **área de recepção** isolada para servidores que precisam ser acessíveis de fora (servidor web, servidor de e-mail), mantendo a rede interna segura.</p>
+
+                    ${generateQuizHTML('aula13', [
+                        { q: "Qual é o nome da técnica usada por um NGFW para analisar o *conteúdo* completo do pacote, e não apenas o cabeçalho?", a: 1, options: ["Controle de Aplicações", "Inspeção Profunda de Pacotes (DPI)", "Filtro por Endereço MAC"] },
+                        { q: "Qual tipo de firewall é especificamente projetado para proteger sites e aplicações web contra SQL Injection?", a: 0, options: ["WAF (Web Application Firewall)", "Firewall Stateful", "Firewall NGFW"] },
+                        { q: "Onde se deve colocar um servidor web que precisa ser acessível publicamente, mas que deve ser isolado da rede interna?", a: 2, options: ["Na rede interna (LAN)", "No Firewall Stateful", "Na Zona Desmilitarizada (DMZ)"] }
+                    ])}
+                `
+            },
+            'aula14': {
+                title: '🚨 Aula 14: IDS, IPS e Honeypots',
+                subtitle: 'Monitoramento, Prevenção e Engano (Detetives e Iscas)',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender as diferenças entre sistemas de detecção, sistemas de prevenção e a tática de usar "iscas".</p>
+
+                    <h3>1. IDS (Intrusion Detection System - O Alarme)</h3>
+                    <div class="analogy">O IDS é como um **alarme**. Ele **detecta** a invasão e **alerta** (passivamente), mas não age para pará-la.</div>
+
+                    <h3>2. IPS (Intrusion Prevention System - O Bloqueio)</h3>
+                    <div class="analogy">O IPS é um **alarme que tranca a porta**. Ele não apenas detecta, ele **age** e bloqueia o tráfego em tempo real (ativamente).</div>
+                    
+                    <h3>3. Honeypots (A Isca para Ladrões)</h3>
+                    <div class="analogy">O Honeypot é um **cofre falso**. É projetado para ser atacado.</div>
+
+                    <ul>
+                        <li>**Função:** Atrair atacantes para um sistema **isolado e falso** para coletar **Inteligência** sobre suas táticas.</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula14', [
+                        { q: "Qual sistema de segurança monitora passivamente a rede e apenas emite alertas sobre atividades suspeitas?", a: 2, options: ["IPS", "Honeypot", "IDS"] },
+                        { q: "Qual é o sistema que é colocado *em linha* com o tráfego e tem a capacidade de bloquear ativamente uma invasão?", a: 0, options: ["IPS", "IDS", "WAF"] },
+                        { q: "O principal objetivo de implementar um Honeypot é:", a: 1, options: ["Garantir a Confidencialidade", "Coletar Inteligência sobre os atacantes", "Substituir o Firewall"] }
+                    ])}
+                `
+            },
+            'aula15': {
+                title: '🛣️ Aula 15: VPNs e Protocolos Seguros',
+                subtitle: 'Túneis Criptografados (TLS, SSH, IPsec)',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender a função dos túneis criptografados, em especial a VPN, para garantir a segurança na rede.</p>
+
+                    <h3>1. VPN (Virtual Private Network - O Túnel Secreto)</h3>
+                    <div class="analogy">A VPN cria um **túnel criptografado** entre seu dispositivo e a rede de destino.</div>
+
+                    <ul>
+                        <li>**Função:** Oferecer **Confidencialidade** em redes não seguras (Wi-Fi público).</li>
+                        <li>**Uso Empresarial:** Acesso remoto à rede interna da empresa.</li>
+                    </ul>
+
+                    <h3>2. Protocolos Seguros</h3>
+                    <ul>
+                        <li>**TLS/SSL (Transport Layer Security):** O que cria o **HTTPS**, garantindo a segurança na camada de aplicação.</li>
+                        <li>**SSH (Secure Shell):** Usado para fazer **conexão remota segura** com o Terminal Linux.</li>
+                        <li>**IPsec (Internet Protocol Security):** Conjunto de protocolos usado para construir **túneis VPN** robustos na Camada de Rede (3).</li>
+                    </ul>
+
+                    ${generateQuizHTML('aula15', [
+                        { q: "Qual protocolo é utilizado para fazer uma conexão segura e criptografada com o Terminal Linux remotamente?", a: 1, options: ["IPsec", "SSH", "TLS"] },
+                        { q: "O uso de uma VPN em uma rede Wi-Fi pública garante primariamente qual pilar da CIA?", a: 0, options: ["Confidencialidade", "Disponibilidade", "Integridade"] },
+                        { q: "Qual protocolo de segurança é frequentemente usado na construção de túneis VPN e opera na Camada de Rede (3)?", a: 2, options: ["HTTPS", "SSH", "IPsec"] }
+                    ])}
+                `
+            },
+            'aula16': {
+                title: '📶 Aula 16: Redes Sem Fio Seguras',
+                subtitle: 'Padrões de Criptografia (WEP, WPA2, WPA3) e Melhores Práticas',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender a evolução e como configurar um Wi-Fi de forma segura.</p>
+
+                    <h3>1. A Evolução dos Padrões de Segurança Wi-Fi</h3>
+                    <div class="analogy">A segurança do Wi-Fi é a **qualidade da fechadura** do seu roteador.</div>
+                    
+                    <ul>
+                        <li>**WEP:** Obsoleto e facilmente quebrado. Não deve ser usado.</li>
+                        <li>**WPA2:** Padrão antigo e aceitável. Usa a criptografia AES.</li>
+                        <li>**WPA3:** **Padrão Atual e Recomendado.** Oferece criptografia individualizada e maior proteção.</li>
+                    </ul>
+
+                    <h3>2. Melhores Práticas de Configuração</h3>
+                    <ul>
+                        <li>Usar **WPA3** (ou WPA2 com AES).</li>
+                        <li>Usar **senhas longas e complexas**.</li>
+                        <li>**Atualizar o firmware** do roteador.</li>
+                        <li>A Filtragem MAC é uma medida fraca (fácil de burlar), mas pode ser usada como camada extra.</li>
+                    </ul>
+
+                    ${generateQuizHTML('aula16', [
+                        { q: "Qual padrão de segurança Wi-Fi é considerado obsoleto e facilmente quebrado, não devendo ser usado?", a: 1, options: ["WPA3", "WEP", "WPA2"] },
+                        { q: "O que é o padrão WPA3 em comparação com WPA2?", a: 0, options: ["O padrão mais atual e recomendado", "Um padrão que usa criptografia fraca", "Um padrão usado apenas para VPNs"] },
+                        { q: "Manter o firmware do roteador atualizado é uma prática de segurança importante contra:", a: 2, options: ["Filtragem MAC", "Ataques DDoS", "Vulnerabilidades e bugs de software"] }
+                    ])}
+                `
+            },
+            'aula17': {
+                title: '⚙️ Aula 17: Endurecimento (Hardening) do Linux',
+                subtitle: 'Tornando o Sistema Imune: Removendo Vulnerabilidades',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Aplicar o conhecimento de segurança para "endurecer" (hardening) um sistema Linux.</p>
+
+                    <h3>1. O Que é Hardening?</h3>
+                    <div class="analogy">Hardening é reformar a casa para **segurança máxima**, minimizando a **superfície de ataque**.</div>
+                    
+                    <h3>2. Melhores Práticas de Hardening no Linux</h3>
+                    <ul>
+                        <li>**Minimização da Superfície de Ataque:** **Remover ou desativar serviços desnecessários** (ex: FTP se não for usado).</li>
+                        <li>**Patches (A Regra Zero) 🚨:** Manter o SO e o Kernel **sempre atualizados** é a defesa mais básica e crítica contra 90% das vulnerabilidades conhecidas.</li>
+                        <li>**Controle de Acesso:** Aplicar o **Princípio do Mínimo Privilégio**.</li>
+                        <li>**Firewall Local:** Configurar um firewall **dentro** da máquina (Iptables/UFW).</li>
+                    </ul>
+
+                    <div class="interactive-box">
+                        <h4>📝 Exemplo prático de Hardening</h4>
+                        <p>O comando <code>systemctl disable ftp</code> (desativar um serviço) é um exemplo de minimização da superfície de ataque.</p>
+                    </div>
+
+                    ${generateQuizHTML('aula17', [
+                        { q: "Qual é a prática de Hardening principal aplicada ao desativar um serviço de rede (como o FTP) que não está sendo usado?", a: 1, options: ["Controle de Acesso", "Minimização da Superfície de Ataque", "Instalação de Antivírus"] },
+                        { q: "O que deve ser mantido sempre atualizado para garantir que vulnerabilidades de software sejam corrigidas (patches)?", a: 2, options: ["O Endereço MAC", "O Certificado Digital", "O SO (Kernel)"] },
+                        { q: "O Hardening em um sistema operacional tem como objetivo primário:", a: 0, options: ["Reduzir o número de pontos de entrada para hackers", "Aumentar a velocidade do tráfego TCP", "Garantir a autenticação de dois fatores"] }
+                    ])}
+                `
+            },
+            'aula18': {
+                title: '🌐 Aula 18: Segurança em Aplicações Web (OWASP)',
+                subtitle: 'OWASP Top 10 e os Ataques Comuns em Sites',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender a importância da segurança na camada de Aplicação Web e conhecer as vulnerabilidades mais críticas.</p>
+                    
+                    <h3>1. OWASP Top 10 (A lista de ameaças)</h3>
+                    <div class="analogy">O **OWASP Top 10** é um padrão mundial das **10 vulnerabilidades mais críticas** em aplicações web. É a lista do que *nunca* deve ser ignorado.</div>
+
+                    <h3>2. SQL Injection (SQLi)</h3>
+                    <p>Ocorre quando um atacante insere comandos de banco de dados (SQL) em campos de entrada (ex: login, busca) para manipular ou extrair dados.</p>
+                    <ul>
+                        <li>**Impacto:** Viola a **Confidencialidade** (leitura de dados) e **Integridade** (alteração de dados).</li>
+                    </ul>
+
+                    <h3>3. Cross-Site Scripting (XSS)</h3>
+                    <p>O atacante injeta código JavaScript malicioso em um site. Esse código é executado no **navegador** de outros usuários, permitindo roubo de cookies/sessões.</p>
+                    <ul>
+                        <li>**Tipos Comuns:** XSS Refletido, XSS Armazenado (Strored) e XSS Baseado em DOM.</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula18', [
+                        { q: "O que o OWASP Top 10 representa na área de segurança web?", a: 1, options: ["Lista de Firewalls (WAF) recomendados", "Lista das vulnerabilidades web mais críticas", "Protocolos de rede seguros"] },
+                        { q: "Qual ataque permite que um hacker visualize ou altere dados ao inserir comandos em formulários web, explorando o banco de dados?", a: 1, options: ["XSS", "SQL Injection (SQLi)", "Cross-Site Request Forgery (CSRF)"] },
+                        { q: "Qual o principal objetivo do ataque Cross-Site Scripting (XSS)?", a: 1, options: ["Derrubar o servidor (Disponibilidade)", "Injetar código no navegador da vítima", "Obter o Hash do banco de dados"] }
+                    ])}
+                `
+            },
+            'aula19': {
+                title: '🔍 Aula 19: Logs, Monitoramento e Resposta a Incidentes',
+                subtitle: 'O Diário de Bordo e a Ação de Emergência',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Aprender sobre a importância dos Logs para a segurança e como agir quando ocorre um incidente.</p>
+                    
+                    <h3>1. A Importância dos Logs</h3>
+                    <div class="analogy">Logs são as câmeras de segurança e o livro de registro. Eles fornecem a **rastreabilidade** de tudo que aconteceu.</div>
+                    <ul>
+                        <li>**Tipos Comuns:** Logs de Eventos do Sistema, Logs de Aplicação e Logs de Firewall.</li>
+                    </ul>
+
+                    <h3>2. SIEM (Security Information and Event Management)</h3>
+                    <p>Ferramenta essencial que **centraliza** logs de diversos dispositivos e **correlaciona** eventos, permitindo a detecção de ataques complexos em tempo real.</p>
+                    
+                    <h3>3. Ciclo de Resposta a Incidentes (CIRC)</h3>
+                    <ol>
+                        <li>**Preparação:** Treinamento, planos e ferramentas.</li>
+                        <li>**Detecção e Análise:** Identificar o incidente.</li>
+                        <li>**Contenção:** Isolar sistemas afetados para impedir a propagação.</li>
+                        <li>**Erradicação e Recuperação:** Remover o invasor e restaurar os sistemas.</li>
+                        <li>**Lições Aprendidas:** Melhorar processos e defesas para o futuro.</li>
+                    </ol>
+                    
+                    ${generateQuizHTML('aula19', [
+                        { q: "Qual é o propósito primário do SIEM em relação aos logs de segurança?", a: 1, options: ["Criptografar os logs para Confidencialidade", "Centralizar e correlacionar eventos de segurança", "Fazer o backup off-site dos dados"] },
+                        { q: "A fase do ciclo de resposta que envolve **isolar** sistemas afetados para impedir a propagação é a:", a: 2, options: ["Detecção", "Preparação", "Contenção"] },
+                        { q: "O que o pilar de Contabilidade (Accounting) do AAA utiliza para rastrear atividades?", a: 0, options: ["Logs de Auditoria", "Chave Privada", "Endereço IPsec"] }
+                    ])}
+                `
+            },
+            'aula20': {
+                title: '🔍 Aula 20: Nmap Básico (Descoberta e Portas)',
+                subtitle: 'Varredura de Rede e Reconhecimento Ativo',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Dominar o Nmap (Network Mapper), a ferramenta essencial de varredura e mapeamento de redes, crucial para a fase de **Reconhecimento**.</p>
+                    
+                    <h3>1. Funções do Nmap</h3>
+                    <div class="analogy">O Nmap é como um **sonar de submarino** que mapeia o ambiente para descobrir o que há ao redor.</div>
+                    
+                    <h3>2. Varredura de Hosts (Ping Sweep)</h3>
+                    <ul>
+                        <li><code>nmap -sn [IP/Rede]</code> ou <code>nmap -sn 192.168.1.0/24</code>: Varredura para descobrir **quais hosts estão ativos** na rede.</li>
+                    </ul>
+
+                    <h3>3. Varreduras de Portas</h3>
+                    <ul>
+                        <li>**TCP Connect Scan (`-sT`):** Faz a conexão TCP completa (3-way handshake). Rápido, mas **deixa rastros** nos logs.</li>
+                        <li>**SYN Scan (`-sS`):** Envia apenas o pacote SYN e **não completa** o 3-way handshake. É **furtivo (stealth)** e não deixa rastros em logs de aplicações.</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula20', [
+                        { q: "Qual é o objetivo principal do Nmap na fase de reconhecimento?", a: 1, options: ["Criar payloads e malwares", "Mapear hosts ativos e portas abertas", "Analisar o tráfego de pacotes em tempo real"] },
+                        { q: "O que o tipo de varredura *SYN Scan* (`nmap -sS`) faz para ser furtivo?", a: 1, options: ["Usa um IP falso (spoofing)", "Envia apenas o pacote SYN e não completa o Handshake (conexão)", "Faz uma conexão UDP completa"] },
+                        { q: "O comando `nmap -sn` é usado para qual tipo de varredura?", a: 0, options: ["Ping Sweep (descobrir hosts ativos)", "Detecção de Versão de Serviços", "Varredura de portas UDP"] }
+                    ])}
+                `
+            },
+            'aula21': {
+                title: '🔍 Aula 21: Nmap Avançado (Serviços e Scripts)',
+                subtitle: 'Identificação de Vulnerabilidades e Evasão',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Usar o Nmap de forma mais inteligente para obter informações detalhadas sobre os alvos.</p>
+
+                    <h3>1. Detecção de Versão e OS</h3>
+                    <ul>
+                        <li><code>nmap -sV</code>: Identifica o **software exato e a versão** rodando nas portas abertas (ex: Apache 2.4.49, OpenSSH 7.2).</li>
+                        <li><code>nmap -O</code>: Tenta adivinhar o **Sistema Operacional** do alvo.</li>
+                        <li><code>nmap -A</code>: Modo agressivo (inclui <code>-sV</code>, <code>-O</code> e scripts básicos).</li>
+                    </ul>
+                    
+                    <h3>2. Nmap Scripting Engine (NSE)</h3>
+                    <div class="analogy">Os scripts NSE são **mini-aplicativos** que estendem a funcionalidade do Nmap para automatizar tarefas de segurança.</div>
+                    <ul>
+                        <li>**Uso:** <code>nmap --script [nome do script]</code>: Ex: <code>--script vuln</code> para checar vulnerabilidades conhecidas.</li>
+                    </ul>
+                    
+                    <h3>3. Técnicas de Evasão Básicas</h3>
+                    <p>Opções para tentar passar por firewalls básicos ou sistemas de detecção:</p>
+                    <ul>
+                        <li><code>nmap -f</code>: Fragmentação de pacotes (divide o pacote em pedaços pequenos).</li>
+                        <li><code>nmap -T0</code>: Varredura em modo "Paranóico" (muito lento, visa evadir detecção).</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula21', [
+                        { q: "Qual argumento do Nmap é usado para tentar identificar o software e a versão exata rodando em uma porta aberta?", a: 1, options: ["-sS", "-sV", "-sn"] },
+                        { q: "O que o Nmap Scripting Engine (NSE) permite ao usuário?", a: 1, options: ["Criar payloads para o Metasploit", "Automatizar tarefas avançadas (como verificar vulnerabilidades) com scripts", "Apenas varrer portas UDP"] },
+                        { q: "Em cibersegurança, o que a fragmentação de pacotes (`nmap -f`) visa fazer?", a: 1, options: ["Tornar o tráfego mais rápido", "Evadir sistemas de detecção ou firewalls", "Diminuir o tempo de resposta"] }
+                    ])}
+                `
+            },
+            
+            // =========================================================
+            // AULAS 22 A 26: ANÁLISE DE TRÁFEGO, METASPLOIT E PENTEST
+            // =========================================================
+            'aula22': {
+                title: '🔍 Aula 22: Wireshark I (Captura e Filtros)',
+                subtitle: 'O Sniffer de Pacotes e o Modo Promíscuo',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Aprender a usar o Wireshark como um **sniffer** (farejador de pacotes) para interceptar e analisar o tráfego de rede.</p>
+                    
+                    <h3>1. Wireshark e o Modo Promíscuo</h3>
+                    <div class="analogy">O Wireshark é o "ouvido" da rede. Ele coloca a placa de rede em **Modo Promíscuo** para capturar *todos* os pacotes que passam pelo segmento de rede, não apenas os destinados ao seu IP.</div>
+                    
+                    <h3>2. Filtros de Captura (Melhor Prática)</h3>
+                    <ul>
+                        <li>**Função:** Usados **antes** de iniciar a captura (no painel inicial) para **limitar** o que será gravado no arquivo <code>.pcap</code>.</li>
+                        <li>**Sintaxe:** Usa a sintaxe **<code>BPF (Berkeley Packet Filter)</code>** (ex: <code>port 80</code> ou <code>host 10.0.0.1</code>).</li>
+                        <li>**Vantagem:** Essenciais para reduzir o tamanho do arquivo e a sobrecarga de processamento.</li>
+                    </ul>
+
+                    <h3>3. Análise de Pacotes</h3>
+                    <p>O Wireshark exibe os dados em camadas, seguindo o modelo OSI/TCP-IP. Você pode clicar no pacote e expandir as camadas para ver cabeçalhos (IP, MAC, Porta) e o payload.</p>
+                    
+                    ${generateQuizHTML('aula22', [
+                        { q: "Qual modo a placa de rede precisa operar para que o Wireshark consiga capturar todo o tráfego da rede local (não apenas o destinado a ela)?", a: 1, options: ["Modo Ethernet", "Modo Promíscuo", "Modo Bridge"] },
+                        { q: "Para reduzir o tamanho do arquivo de análise e a sobrecarga de processamento, qual tipo de filtro é recomendado ser usado **antes** de iniciar a captura?", a: 1, options: ["Filtro de Display", "Filtro de Captura (BPF)", "Filtro de Aplicação"] },
+                        { q: "Em qual camada do modelo OSI o Wireshark exibe o protocolo (TCP, UDP) e o número da porta de origem/destino?", a: 2, options: ["Camada de Aplicação (7)", "Camada de Rede (3)", "Camada de Transporte (4)"] }
+                    ])}
+                `
+            },
+            'aula23': {
+                title: '🔍 Aula 23: Wireshark II (Análise de Protocolos)',
+                subtitle: 'Extraindo Informações e Aplicando Filtros de Display',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Aprender a extrair informações críticas do tráfego e utilizar filtros de display para refinar a análise.</p>
+                    
+                    <h3>1. Análise de Handshake e Conexões</h3>
+                    <div class="analogy">Analisar o 3-way Handshake TCP (<code>SYN</code>, <code>SYN-ACK</code>, <code>ACK</code>) ajuda a entender se uma conexão foi estabelecida, negada ou bloqueada por um Firewall.</div>
+                    <p>A ausência do <code>ACK</code> ou a presença de pacotes <code>RST</code> (Reset) pode indicar bloqueio.</p>
+
+                    <h3>2. Protocolos Não Criptografados (FTP, Telnet)</h3>
+                    <p>Ao analisar o stream TCP de protocolos legados, é possível ver **credenciais de login em texto claro**. Esta é uma vulnerabilidade grave que o Wireshark expõe facilmente. **Sempre use SSH/SFTP/HTTPS!**</p>
+                    
+                    <h3>3. Filtros de Display (Refinando a Busca)</h3>
+                    <ul>
+                        <li>**Função:** Aplicados aos pacotes que **já foram capturados** para refinar a visualização.</li>
+                        <li>**Sintaxe:** Usa a sintaxe **<code>Wireshark Display Filters</code>** (ex: <code>ip.addr == 10.0.0.1</code>, <code>http.request.method == "GET"</code>).</li>
+                        <li>**Vantagem:** Muito mais flexíveis e poderosos que os Filtros de Captura.</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula23', [
+                        { q: "O que a ausência do pacote ACK após o SYN-ACK no 3-way Handshake TCP pode indicar?", a: 1, options: ["O servidor está muito rápido", "A conexão foi abortada ou bloqueada", "O pacote SYN foi enviado duas vezes"] },
+                        { q: "Qual protocolo de rede, quando capturado no Wireshark, permite visualizar credenciais de login em texto claro?", a: 2, options: ["HTTPS", "SSH", "FTP ou Telnet"] },
+                        { q: "Qual o Filtro de Display correto para visualizar apenas pacotes HTTP que contenham requisições GET?", a: 2, options: ["port 80", "tcp.flags.syn == 1", "http.request.method == \"GET\""] }
+                    ])}
+                `
+            },
+            'aula24': {
+                title: '💥 Aula 24: Metasploit I (Fundamentos e Payloads)',
+                subtitle: 'MSFConsole, Módulos e Tipos de Shell (Reverse vs. Bind)',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Introduzir o **Metasploit Framework (MSF)**, a ferramenta padrão da indústria para testes de invasão e a fase de Exploração.</p>
+                    
+                    <h3>1. Metasploit Framework (MSFConsole)</h3>
+                    <div class="analogy">O Metasploit é a **caixa de ferramentas** do Pentester, contendo milhares de exploits e payloads para testar vulnerabilidades.</div>
+                    
+                    <h3>2. Tipos de Módulos Essenciais</h3>
+                    <ul>
+                        <li>**Exploits:** O código que se aproveita de uma falha de segurança para obter acesso. (ex: <code>exploit/windows/smb/ms08_067_netapi</code>)</li>
+                        <li>**Payloads:** O código malicioso (shell) que será executado no alvo após o exploit ser bem-sucedido.</li>
+                        <li>**Auxiliares:** Módulos que não exploram, mas auxiliam (scanners, fuzzers, módulos de coleta de informação).</li>
+                    </ul>
+
+                    <h3>3. Payloads (Reverse Shell vs. Bind Shell)</h3>
+                    <ul>
+                        <li>**Bind Shell:** Abre uma porta de escuta na **vítima**. O atacante se conecta a essa porta. **Fraco contra Firewalls de entrada.**</li>
+                        <li>**Reverse Shell:** A **vítima** se conecta de volta a uma porta de escuta aberta no atacante (<code>LHOST:LPORT</code>). **Eficaz para evadir Firewalls de saída.**</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula24', [
+                        { q: "Qual é a função principal do Metasploit Framework em um teste de invasão?", a: 1, options: ["Varredura de hosts ativos", "Simulação de ataques e exploração de vulnerabilidades", "Análise de Logs de SIEM"] },
+                        { q: "Qual tipo de módulo do Metasploit é o código usado para realmente **executar** a falha de segurança no sistema alvo?", a: 1, options: ["Payload", "Exploit", "Auxiliary"] },
+                        { q: "Qual tipo de Shell (Payload) é mais eficaz para evadir um firewall, pois a vítima inicia a conexão de volta ao atacante?", a: 2, options: ["Bind Shell", "Payload de Encriptação", "Reverse Shell"] }
+                    ])}
+                `
+            },
+            'aula25': {
+                title: '💥 Aula 25: Metasploit II (Exploração e Pós-Exploração)',
+                subtitle: 'Meterpreter, Pivoteamento e Escalada de Privilégios',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender a fase de pós-exploração, o controle avançado com Meterpreter e a movimentação lateral na rede.</p>
+                    
+                    <h3>1. Comandos Essenciais no MSFConsole</h3>
+                    <ul>
+                        <li><code>search [exploit]</code>: Localiza o módulo desejado.</li>
+                        <li><code>show options</code>: Exibe as variáveis obrigatórias (ex: <code>RHOSTS</code>, <code>LHOST</code>, <code>PAYLOAD</code>).</li>
+                        <li><code>set RHOSTS [IP]</code>: Define o IP da máquina alvo.</li>
+                        <li><code>exploit</code> ou <code>run</code>: Executa o módulo contra o alvo.</li>
+                    </ul>
+
+                    <h3>2. Meterpreter (O Payload Avançado)</h3>
+                    <div class="analogy">O Meterpreter é um shell avançado que vive **em memória**, dificultando a detecção por antivírus.</div>
+                    <ul>
+                        <li>**Recursos:** <code>sysinfo</code>, <code>hashdump</code> (roubar hashes de senha), <code>screenshot</code>, <code>getuid</code>, <code>migrate</code> (mudar para outro processo).</li>
+                    </ul>
+                    
+                    <h3>3. Pós-Exploração e Movimentação</h3>
+                    <ul>
+                        <li>**Escalada de Privilégios:** Passar de usuário normal para <code>root</code> (Linux) ou <code>System/Administrator</code> (Windows).</li>
+                        <li>**Pivoteamento (Pivot):** Usar a máquina comprometida como um **túnel** para lançar ataques a outros sistemas na rede interna que não eram acessíveis antes.</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula25', [
+                        { q: "Qual comando no MSFConsole é usado para visualizar as variáveis que precisam ser configuradas antes de executar um exploit?", a: 1, options: ["check", "show options", "search"] },
+                        { q: "Qual Payload avançado do Metasploit oferece uma interface completa para comandos de pós-exploração (como capturar hashes de senha e fazer captura de tela)?", a: 2, options: ["Reverse Shell", "Bind Shell", "Meterpreter"] },
+                        { q: "Em um Pentest, o que significa a técnica de 'Pivotear' após comprometer um alvo?", a: 1, options: ["Remover o log de auditoria", "Usar o alvo como ponto de partida para atacar a rede interna", "Alterar a senha do usuário"] }
+                    ])}
+                `
+            },
+            'aula26': {
+                title: '📝 Aula 26: Pentest Estruturado (Metodologia)',
+                subtitle: 'Tipos de Teste, Fases de Execução e a Importância do Relatório',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Compreender a estrutura formal de um Teste de Invasão (Pentest) e suas fases metódicas.</p>
+                    
+                    <h3>1. O Que é um Pentest?</h3>
+                    <div class="analogy">É uma auditoria de segurança prática. A simulação **autorizada** e **controlada** de um ataque para encontrar e documentar falhas de segurança.</div>
+                    
+                    <h3>2. Tipos de Pentest (Nível de Conhecimento)</h3>
+                    <ul>
+                        <li>**Black Box:** O atacante simula um invasor externo, sem **nenhum** conhecimento prévio da rede/código.</li>
+                        <li>**White Box:** O atacante recebe **conhecimento total** (diagramas de rede, código-fonte, credenciais), simulando um funcionário malicioso ou um código audit.</li>
+                        <li>**Gray Box:** Conhecimento **limitado** (simula um usuário padrão). O mais comum e realista.</li>
+                    </ul>
+
+                    <h3>3. As Fases Metodológicas</h3>
+                    <ol>
+                        <li>**Reconhecimento:** Coleta de informações (Nmap, Google, WHOIS).</li>
+                        <li>**Varredura:** Busca por portas abertas e vulnerabilidades (Nessus, Nmap).</li>
+                        <li>**Exploração:** Obter acesso (Metasploit).</li>
+                        <li>**Pós-Exploração:** Manter o acesso, escalar privilégios e pivotear.</li>
+                        <li>**Relatório (O Produto Final):** Documentação das falhas e, o mais importante, as **recomendações de correção**.</li>
+                    </ol>
+                    
+                    ${generateQuizHTML('aula26', [
+                        { q: "Qual é o objetivo principal e ético de um Pentest (Teste de Invasão)?", a: 1, options: ["Roubar dados da empresa", "Encontrar vulnerabilidades em sistemas com autorização", "Configurar regras de Firewall NGFW"] },
+                        { q: "Qual tipo de Pentest é feito simulando um ataque externo, onde a equipe não recebe informações prévias sobre a rede alvo?", a: 2, options: ["White Box", "Gray Box", "Black Box"] },
+                        { q: "Na metodologia de Pentest, qual é a fase que envolve a manutenção do acesso, a escala de privilégios e o pivoteamento?", a: 1, options: ["Reconhecimento", "Pós-Exploração", "Varredura"] }
+                    ])}
+                `
+            },
+
+            // =========================================================
+            // AULAS 27 A 30: VIRTUALIZAÇÃO, NUVEM E GRC (Refinadas)
+            // =========================================================
+            'aula27': {
+                title: '⚙️ Aula 27: Virtualização e Containers',
+                subtitle: 'VMs vs. Containers: Hypervisors, Kernel e Isolamento',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Compreender as diferenças fundamentais entre Máquinas Virtuais (VMs) e Containers (Docker/Kubernetes) e os riscos de segurança de isolamento.</p>
+                    
+                    <h3>1. Máquinas Virtuais (VMs) e Hypervisors</h3>
+                    <div class="analogy">Uma VM emula um hardware e um SO completo, usando um **Hypervisor** (Tipo 1 ou 2). Oferece **isolamento forte** de Kernel e recursos.</div>
+                    <ul>
+                        <li>**Hypervisor Tipo 1 (Bare Metal):** Executa diretamente no hardware. Mais rápido e mais usado em Datacenters e Nuvem.</li>
+                        <li>**Hypervisor Tipo 2 (Hospedado):** Executa dentro de um SO (Ex: VirtualBox, VMWare Workstation).</li>
+                    </ul>
+
+                    <h3>2. Containers (Docker/Kubernetes)</h3>
+                    <p>Containers compartilham o **Kernel** do Host. Utilizam tecnologias como **Namespaces e cgroups** para isolamento lógico de processos, sendo muito mais leves.</p>
+                    
+                    <h3>3. Segurança em Containers</h3>
+                    <ul>
+                        <li>**Risco de Escalação (Breakout):** Como o Kernel é compartilhado, um erro pode levar à fuga do Container.</li>
+                        <li>**Vazamento de Segredos:** Credenciais e chaves armazenadas incorretamente nas imagens.</li>
+                        <li>**Melhor Prática:** Realizar **Scanning de Imagem** em busca de vulnerabilidades antes da implantação.</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula27', [
+                        { q: "Qual tipo de Hypervisor é executado diretamente no hardware físico (**Bare Metal**) e é o mais usado em ambientes de Cloud/Data Center?", a: 1, options: ["Tipo 2 (Hospedado)", "Tipo 1 (Bare Metal)", "Container Engine"] },
+                        { q: "Containers alcançam isolamento lógico ao compartilhar o Kernel do Host usando quais tecnologias do Linux?", a: 1, options: ["Hypervisor e KVM", "Namespaces e cgroups", "WPA3 e AES"] },
+                        { q: "Qual prática de segurança DevSecOps deve ser realizada **antes** de implantar um Container para verificar se ele contém vulnerabilidades conhecidas ou vazamento de credenciais?", a: 2, options: ["Uso de Firewall WAF", "Escalação de Privilégios", "Análise/Scanning da Imagem"] }
+                    ])}
+                `
+            },
+            'aula28': {
+                title: '☁️ Aula 28: Segurança em Nuvem (Conceitos)',
+                subtitle: 'Responsabilidade Compartilhada, IAM e o Mínimo Privilégio',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender a mudança de paradigma de segurança ao migrar para a Nuvem e os principais mecanismos de controle (IAM).</p>
+                    
+                    <h3>1. Modelo de Responsabilidade Compartilhada</h3>
+                    <div class="analogy">A segurança **DA** nuvem (infraestrutura, resiliência do hardware) é do **Provedor**. A segurança **NA** nuvem (dados, criptografia, IAM, configuração de rede virtual) é do **Cliente**.</div>
+                    
+                    <h3>2. Modelos de Serviço e Controle</h3>
+                    <ul>
+                        <li>**IaaS (Infraestrutura):** Oferece mais **controle** (ex: VMs), logo, mais responsabilidade de segurança para o Cliente (SO, patches).</li>
+                        <li>**PaaS (Plataforma):** Controle e responsabilidade medianos (apenas código/runtime).</li>
+                        <li>**SaaS (Software):** Menos controle, menos responsabilidade (apenas gerenciar o acesso do usuário final).</li>
+                    </ul>
+
+                    <h3>3. IAM (Identity and Access Management)</h3>
+                    <p>O serviço que implementa **Autenticação e Autorização** na Nuvem, gerenciando identidades e acessos.</p>
+                    <ul>
+                        <li>**Políticas de Mínimo Privilégio:** O uso de **Roles (Funções)** para acesso temporário e limitado é a melhor forma de implementar o Mínimo Privilégio.</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula28', [
+                        { q: "No Modelo de Responsabilidade Compartilhada, a **criptografia dos dados** armazenados em um bucket S3 é responsabilidade de quem?", a: 1, options: ["O Provedor de Nuvem", "O Cliente da Nuvem", "A CA (Autoridade Certificadora)"] },
+                        { q: "Em qual modelo de serviço de Nuvem (IaaS, PaaS, SaaS) o cliente tem **mais controle** (e, portanto, mais responsabilidade) sobre a segurança do SO e do Runtime?", a: 2, options: ["SaaS", "PaaS", "IaaS"] },
+                        { q: "O uso de **Roles (Funções)** no IAM da Nuvem é a implementação direta de qual princípio de segurança?", a: 2, options: ["Confidencialidade", "Dispositivos BYOD", "Mínimo Privilégio"] }
+                    ])}
+                `
+            },
+            'aula29': {
+                title: '🔁 Aula 29: DevSecOps e CI/CD Seguro',
+                subtitle: 'Shift-Left, Secrets Management e Análise de Código',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Entender como a segurança é integrada ao ciclo de desenvolvimento de forma automatizada ("Shift-Left").</p>
+                    
+                    <h3>1. DevSecOps e "Shift-Left"</h3>
+                    <div class="analogy">Shift-Left significa mover o **teste de segurança** para a fase de codificação e integração, automatizando-o para evitar que vulnerabilidades cheguem à produção.</div>
+                    
+                    <h3>2. Pipeline de CI/CD (Segurança como Código)</h3>
+                    <ul>
+                        <li>**Secrets Management:** O uso de ferramentas (ex: Vault) para gerenciar e injetar credenciais de forma segura, evitando que chaves sejam vazadas no código fonte.</li>
+                        <li>**Infraestrutura como Código (IaC):** Testar a segurança de templates de infraestrutura (Terraform, CloudFormation) antes de implantá-los.</li>
+                    </ul>
+                    
+                    <h3>3. Ferramentas de Análise de Código</h3>
+                    <ul>
+                        <li>**SAST (Static Analysis):** Analisa o código **fonte** (em repouso).</li>
+                        <li>**DAST (Dynamic Analysis):** Analisa a aplicação **em execução** (simula ataques).</li>
+                        <li>**SCA (Software Composition Analysis):** Verifica vulnerabilidades (CVEs) em **bibliotecas de terceiros** (código aberto). Essencial para projetos modernos.</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula29', [
+                        { q: "No contexto DevSecOps, o que o princípio 'Shift-Left' busca, primariamente, automatizar?", a: 1, options: ["Apenas a auditoria manual no final", "O teste de segurança na fase de codificação e integração", "O gerenciamento de incidentes"] },
+                        { q: "Qual é o risco de segurança que um sistema de **Secrets Management** (como HashiCorp Vault) busca mitigar no pipeline CI/CD?", a: 1, options: ["Ataques de força bruta", "Vazamento de chaves e senhas no código fonte", "Falhas no DAST"] },
+                        { q: "Qual ferramenta é crucial para verificar se bibliotecas de código aberto de terceiros, usadas no projeto, contêm vulnerabilidades já conhecidas (CVEs)?", a: 1, options: ["SAST", "SCA", "DAST"] }
+                    ])}
+                `
+            },
+            'aula30': {
+                title: '🏛️ Aula 30: Governança, Riscos e Continuidade de Negócios',
+                subtitle: 'GRC, RTO/RPO e Padrões (ISO 27001, PCI DSS)',
+                content: `
+                    <h2>🎯 Objetivo da Aula</h2>
+                    <p>Concluir a trilha com os conceitos estratégicos que transformam segurança técnica em valor de negócio.</p>
+                    
+                    <h3>1. GRC (Governança, Risco e Conformidade)</h3>
+                    <div class="analogy">Garantir que a estratégia de segurança (Governança) gerencie adequadamente os riscos e cumpra as leis (Conformidade: LGPD, HIPAA, PCI DSS).</div>
+                    
+                    <h3>2. Gestão de Riscos e Continuidade (Disponibilidade)</h3>
+                    <ul>
+                        <li>**Fórmula do Risco:** Risco = Ameaça × Vulnerabilidade × **Impacto**.</li>
+                        <li>**BIA (Business Impact Analysis):** Documento que determina o **Impacto** e define as métricas de recuperação.</li>
+                        <li>**RTO (Recovery Time Objective):** O **tempo máximo** para o sistema voltar a operar.</li>
+                        <li>**RPO (Recovery Point Objective):** O **ponto máximo** de dados que pode ser perdido (tempo desde o último backup).</li>
+                    </ul>
+
+                    <h3>3. Padrões de Segurança (Conformidade)</h3>
+                    <ul>
+                        <li>**ISO 27001:** Padrão internacional para **Sistemas de Gestão de Segurança da Informação (SGSI)**.</li>
+                        <li>**PCI DSS:** Padrão obrigatório para empresas que processam **dados de cartão de crédito**.</li>
+                    </ul>
+                    
+                    ${generateQuizHTML('aula30', [
+                        { q: "Em Continuidade de Negócios, qual métrica define o **tempo máximo aceitável** para que um sistema volte a operar após um desastre?", a: 2, options: ["RPO (Recovery Point Objective)", "BIA (Business Impact Analysis)", "RTO (Recovery Time Objective)"] },
+                        { q: "Qual elemento da fórmula de risco é quantificado principalmente pelo Business Impact Analysis (BIA)?", a: 2, options: ["Ameaça", "Vulnerabilidade", "Impacto"] },
+                        { q: "Qual padrão de conformidade é obrigatório para qualquer organização que armazena, processa ou transmite dados de cartão de crédito?", a: 2, options: ["ISO 27001", "HIPAA", "PCI DSS"] }
+                    ])}
+                `
+            }
+        };
+
+        // =========================================================
+        // LÓGICA JAVASCRIPT PRINCIPAL
+        // =========================================================
+
+        let currentLessonKey = null;
+
+        /**
+         * Inicializa a lista de aulas na sidebar.
+         */
+        function initializeSidebar() {
+            const lessonList = document.getElementById('lesson-list');
+            
+            // Limpa a lista existente (se houver)
+            lessonList.innerHTML = '';
+
+            Object.keys(lessons).forEach(key => {
+                const lesson = lessons[key];
+                const listItem = document.createElement('li');
+                listItem.className = 'lesson-item';
+                listItem.setAttribute('data-key', key);
+                listItem.innerHTML = `<span style="font-weight: bold;">${lesson.title.split(':')[0]}</span><br>${lesson.subtitle}`;
+                listItem.onclick = () => loadLesson(key);
+                lessonList.appendChild(listItem);
+            });
+
+            // Carrega a primeira aula por padrão
+            loadLesson('aula1');
+        }
+
+        /**
+         * Carrega o conteúdo da aula selecionada na área de visualização.
+         * @param {string} key - A chave da aula (ex: 'aula1', 'aula2', etc.).
+         */
+        function loadLesson(key) {
+            const lessonView = document.getElementById('lesson-view');
+            const lesson = lessons[key];
+
+            if (!lesson) {
+                lessonView.innerHTML = `<h1>Erro</h1><p>Aula "${key}" não encontrada.</p>`;
+                return;
+            }
+
+            currentLessonKey = key;
+
+            // 1. Atualiza o conteúdo HTML
+            lessonView.innerHTML = `<h1>${lesson.title}</h1><h2>${lesson.subtitle}</h2>${lesson.content}`;
+
+            // 2. Atualiza a classe 'active' na sidebar
+            document.querySelectorAll('.lesson-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            const activeItem = document.querySelector(`.lesson-item[data-key="${key}"]`);
+            if (activeItem) {
+                activeItem.classList.add('active');
+            }
+        }
+
+        /**
+         * Verifica as respostas do quiz para a aula atual.
+         * @param {string} lessonKey - A chave da aula.
+         */
+        function checkQuiz(lessonKey) {
+            const quizContainer = document.getElementById(`quiz-${lessonKey}`);
+            if (!quizContainer) return;
+
+            const questions = quizContainer.querySelectorAll('.question');
+            let correctCount = 0;
+            let totalQuestions = questions.length;
+            
+            questions.forEach(question => {
+                const correctOptionIndex = parseInt(question.getAttribute('data-answer'));
+                const name = question.querySelector('input[type="radio"]').name;
+                const selectedInput = question.querySelector(`input[name="${name}"]:checked`);
+                const feedbackDiv = document.getElementById(`feedback-${name.replace(lessonKey + '-', lessonKey + '-q')}`);
+                
+                // Remove estilos anteriores
+                question.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                
+                // Marca a opção correta
+                const correctOptionLabel = question.querySelector(`.quiz-option[data-option="${correctOptionIndex}"]`);
+                if (correctOptionLabel) {
+                    correctOptionLabel.classList.add('correct');
+                }
+
+                if (selectedInput) {
+                    const selectedIndex = parseInt(selectedInput.value);
+                    const selectedOptionLabel = selectedInput.closest('.quiz-option');
+
+                    if (selectedIndex === correctOptionIndex) {
+                        correctCount++;
+                        feedbackDiv.textContent = '✅ Correto!';
+                        selectedOptionLabel.classList.add('correct');
+                    } else {
+                        feedbackDiv.textContent = `❌ Incorreto. A resposta correta está marcada acima.`;
+                        selectedOptionLabel.classList.add('incorrect');
+                    }
+                } else {
+                    feedbackDiv.textContent = '⚠️ Você não respondeu a esta questão. A resposta correta está marcada.';
+                }
+            });
+
+            // Exibe o feedback final
+            const finalFeedback = document.getElementById(`final-feedback-${lessonKey}`);
+            finalFeedback.innerHTML = `<h3>Resultado: Você acertou ${correctCount} de ${totalQuestions} questões.</h3>`;
+
+            // Desabilita o botão após a verificação
+            const checkButton = quizContainer.querySelector('.quiz-button');
+            if (checkButton) {
+                checkButton.disabled = true;
+            }
+        }
+
+        // Inicia a aplicação quando a página carregar
+        document.addEventListener('DOMContentLoaded', initializeSidebar);
+    </script>
+</body>
+</html>
